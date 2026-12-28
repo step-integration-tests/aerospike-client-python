@@ -24,10 +24,21 @@ on:
       CLIENT_BOT_PAT:
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   merge:
+    permissions:
+      contents: write  # for Git to git push
     runs-on: ubuntu-22.04
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+          secure-registry: true
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
